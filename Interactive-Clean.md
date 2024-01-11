@@ -4,6 +4,18 @@
 - Create a standalone package that is usable with a CASA6 installation or tools/task wheel. 
 - Release to users by early Fall 2023, to allow for full deprecation of the current CASA6 viewer GUI by the end of Dec 2023. 
 
+**Development Plan & Milestones**
+
+* [First Look Release](https://github.com/casangi/casagui/milestone/2)  : Nov 2022
+* [Alpha Release](https://github.com/casangi/casagui/milestone/3) : March 2023
+* [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) : Jan 2024
+* [Beta 2 Release](...)
+
+
+
+
+
+
 **Feature Requirements**
 
 - Major/Minor Cycle Controls : Synchronous interaction options that are made available only in-between major and minor cycle boundaries.
