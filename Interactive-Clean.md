@@ -9,7 +9,7 @@
 * [First Look Release](https://github.com/casangi/casagui/milestone/2)  : Nov 2022
 * [Alpha Release](https://github.com/casangi/casagui/milestone/3) : March 2023
 * [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) : Jan 2024
-* [Beta 2 Release](...)
+* [Beta 2 Release](https://github.com/casangi/casagui/milestone/4) : Jul 2024
 
 
 
