@@ -1,4 +1,3 @@
-# Context
 CASA is designing a new visibility visualization application. 
 
 ## Design
