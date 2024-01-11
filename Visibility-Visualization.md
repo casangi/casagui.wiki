@@ -1,5 +1,10 @@
 CASA is designing a new visibility visualization application. 
 
+## Development Plan and MileStones 
+* [Initial Prototype](link to milestone) : May 2024
+* [Alpha Release](link to milestone) : ....
+
+
 ## Design
 Functional layers : Front-end GUI and Back-end non-interactive application. 
 
