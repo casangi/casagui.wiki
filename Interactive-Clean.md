@@ -8,6 +8,8 @@ Design a standalone front-end package that is usable with a backend application 
 * [Alpha Release](https://github.com/casangi/casagui/milestone/3) : March 2023
 * [First Look Release](https://github.com/casangi/casagui/milestone/2)  : Nov 2022
 
+Design/Development docs : https://casagui.readthedocs.io/en/latest/
+
 
 # **Feature Requirements**
 Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
