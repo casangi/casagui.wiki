@@ -18,25 +18,23 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 * Imaging modes : Spectral Cubes, Multiple Stokes Planes, Images with/without outlier fields. 
 
 ## Iteration Control  
-* Synchronous interaction options made available in-between major and minor cycle boundaries.
-- At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing.
- Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
--  Editing Iteration Control : Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, nsigma, etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
-- Follow global stopping criteria as implemented by a has_converged() backend-method. 
+* Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
+* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, nsigma, etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
+* Follow global stopping criteria as implemented by a has_converged() backend-method. 
 
 
 ## Creating masks
-** Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/image_field and extending them across channel/stokes/image_field. 
-** Be able to start from an existing tclean mask on disk (image with ones and zeroes)
-** Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI. 
-** Ability to record mask edits as part of the history, to allow full reproduceability of an interactive session in a script.
+* Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/image_field and extending them across channel/stokes/image_field. 
+* Be able to start from an existing tclean mask on disk (image with ones and zeroes)
+* Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI. 
+* Ability to record mask edits as part of the history, to allow full reproduceability of an interactive session in a script.
 
     
 ## Diagnostic Plots/Stats
-** Illustrate convergence history via plots of peak residual (within the deconvolution mask) and model flux against iteration count, separately per channel/stokes/image_field plane, and with the ability to navigate between channel/stokes/image_field planes. It is intended to replace the very verbose text that currently goes to the casa logger, especially for many-channel cubes.
-** On the convergence plot, display useful diagnostic information per minorcycle set : cyclethreshold, minor-cycle exit criterion. 
-** Show a spectrum plot at the cursor location. 
-** Show statistics for the currently displayed image plane : rms, peak (within mask), number of pixels in the mask, etc. Mask-based statistics should update when the mask on the current plane is edited. 
+* Illustrate convergence history via plots of peak residual (within the deconvolution mask) and model flux against iteration count, separately per channel/stokes/image_field plane, and with the ability to navigate between channel/stokes/image_field planes. It is intended to replace the very verbose text that currently goes to the casa logger, especially for many-channel cubes.
+* On the convergence plot, display useful diagnostic information per minorcycle set : cyclethreshold, minor-cycle exit criterion. 
+* Show a spectrum plot at the cursor location. 
+* Show statistics for the currently displayed image plane : rms, peak (within mask), number of pixels in the mask, etc. Mask-based statistics should update when the mask on the current plane is edited. 
 
 
 
@@ -51,9 +49,5 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 
 
 Extra Ideas from the CASR. These are currently not planned, but may be considered later. 
-* Automasking controls : 
-** The ability to load a comparison image in world coordinates, as a guide for drawing a mask.
-** A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse. 
-** Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
-* Other image views
-** Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
+* Automasking controls :  The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
+* Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
