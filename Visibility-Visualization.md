@@ -11,3 +11,4 @@ Functional layers : Front-end GUI and Back-end non-interactive application.
 This package (casagui) implements the front-end GUI, and provides multiple options for how to construct an application where one can view plot results and interact with data selection, plot selection/setup options and flagging options. 
 
 * Design and Usage documentation may be found HERE
+
