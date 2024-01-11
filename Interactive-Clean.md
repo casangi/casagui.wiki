@@ -19,10 +19,10 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries.
-** At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing.
-** Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
-** Editing Iteration Control : Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, nsigma, etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
-** Follow global stopping criteria as implemented by a has_converged() backend-method. 
+- At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing.
+ Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
+-  Editing Iteration Control : Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, nsigma, etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
+- Follow global stopping criteria as implemented by a has_converged() backend-method. 
 
 
 ## Creating masks
