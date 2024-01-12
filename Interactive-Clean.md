@@ -52,8 +52,8 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 * Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser. 
 
 
-## Extra Ideas from the CASR. T
-These are currently not planned, but may be considered later. 
+## Extra Ideas from the CASR and user-feedback. 
+These requests are currently not included in the product definition, but are listed here for the record. 
 * Automasking controls :  The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
 
