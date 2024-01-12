@@ -18,8 +18,7 @@ Functional layers : Front-end GUI and Back-end non-interactive application.
 Derived from [CASR-385](https://open-jira.nrao.edu/browse/CASR-385) and user-feedback. 
 
 ## Data Selections and Transformations
-* Calculate statistics on complex visibilities ( average, max, min, std, etc…. ) along all major data axes : Time, Frequency, Baseline and/or Correlation
-**(Or/Also) Single-dish autocross, Caltable gains, etc….
+* Calculate statistics on complex visibilities ( average, max, min, std, etc…. ) along all major data axes : Time, Frequency, Baseline and/or Correlation.  (Include Single-dish autocross, Caltable gains, etc….)
 * Calculate derived quantities (e.g. weighted visibilities, hour-angle and elevation, data - model, corrected_data - model, applying cal tables, running autoflag, topo-to-lsrk conversions, phaseshift, vector averaging, etc... )
 * Choose or switch between data-variable versions (e.g. data, corrected_data, flags_1, flags_2, etc… )
 * Calculate “reduced” flags (through averaging). Also, expand flags defined on "reduced" views, to the original data axes. Define reduction/expansion rules clearly.
@@ -41,31 +40,28 @@ This addresses the ‘plotms’ use-cases
 * Standalone app (electron?) : A standalone application for rendering and user-interaction.
 
 ## Interactivity
-* Non-interactive
-** User requests a plot (either through a script, notebook, application or obs-interface) and a static plot is made.
-** Plot interactivity like matplotlib-in-notebook ?
-* Interactive (need to evaluate feasibility first...) :
-** Ability to zoom/pan/iterate through data
-** Ability to draw boxes for “gathering metadata” and “editing flags”
-** Ability to write new flags (at the end of box drawing and/or incremental) ?
-** Ability to run autoflag algorithms and view the results (e.g. like task_flagdata’s “calculate” + “display” modes).
+* Non-interactive : User requests a plot (either through a script, notebook, application or obs-interface) and a static plot is made. Plot interactivity like matplotlib-in-notebook ?
+* Interactive (need to evaluate feasibility first...) : Ability to zoom/pan/iterate through data, Ability to draw boxes for “gathering metadata” and “editing flags”, Ability to write new flags (at the end of box drawing and/or incremental) ?, Ability to run autoflag algorithms and view the results (e.g. like task_flagdata’s “calculate” + “display” modes).
 
-** Asynchronous plotting - Triggering a plot request should not freeze up the GUI
-** Interruptability - Ability to cancel the plotting before plot is rendered, e.g., if the plotting parameters need to be changed.
+* Asynchronous plotting - Triggering a plot request should not freeze up the GUI
+* Interruptability - Ability to cancel the plotting before plot is rendered, e.g., if the plotting parameters need to be changed.
 
 
 ## Input Data Volumes
 An approximate range of (source) data volumes on disk to design for.
+
 * Visibilties :
-** Current datasets (VLA/ALMA) : Few 10s to 100s of GB.
-** For ngVLA : Few to 100s of TB
-** ALMA-WSU : 10s of TB
-** For VLA : Multi-100GB
-** For VLBI/VLBA : Multi-GB
+*Current datasets (VLA/ALMA) : Few 10s to 100s of GB.
+* For ngVLA : Few to 100s of TB
+* ALMA-WSU : 10s of TB
+* For VLA : Multi-100GB
+* For VLBI/VLBA : Multi-GB
+
 * Calibration Tables :
-** Few GB to 10s of GB ?
+* Few GB to 10s of GB ?
+
 * Single Dish datasets 
-** Few 10s of GB
+* Few 10s of GB
 
 
 
