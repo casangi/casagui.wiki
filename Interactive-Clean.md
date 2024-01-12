@@ -47,7 +47,10 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 ## Usage Modes
 * Start InteractiveClean in a local python session and connect to a GUI in a browser. 
 * Run InteractiveClean in a Jupyter notebook. 
-* Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook). 
+* Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook).
+
+## Front-end GUI usability
+* Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably.   
 * Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc)
 * Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser. 
 
