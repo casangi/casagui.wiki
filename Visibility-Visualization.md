@@ -1,7 +1,7 @@
 CASA is designing a new visibility visualization application ( to replace the CASA6 plotms and msview applications ). 
 
-** Milestones**
-* 
+**Milestones**
+
 * [Initial Prototype](https://github.com/casangi/casagui/milestone/5) : June 2024 : Basic plots with a focus on performance/scaling of the backend data I/O and pre-processing steps. 
 
 **Design Documentation**
