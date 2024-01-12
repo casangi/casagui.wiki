@@ -10,8 +10,6 @@ Design a standalone front-end package that is usable with a backend application 
 
 Design/Development docs : https://casagui.readthedocs.io/en/latest/
 
-Key features beyond the CASA6 interactive clean GUI : Remote operation, Convergence plots, Automasking. 
-
 # **Feature Requirements**
 Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
 
