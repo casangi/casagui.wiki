@@ -69,18 +69,6 @@ An approximate range of (source) data volumes on disk to design for.
 * Single Dish datasets 
 ** Few 10s of GB
 
-## Initial Prototype
-A minimal feature set for initial prototyping, to exercise all major infrastructure choices and answer questions such as (a) does the data/io and reduction scale as expected ? (b) Does our layered design support use-cases of pipelines and interactivity, and (c) what kind of interactivity is actually feasible ?
-
-*Non-interactive pipeline plots for time/freq averaged plots
-*Raster - time vs baseline (average over chans) or time vs chan (find max across baselines)
-*Scatter - Viz amp vs frequency (average across baseline, iterate over spw)
-*Interactivity - prototype to assess feasibility.
-*Zooming with tiles/layers ?
-*Record meta-data for flagging (make data selection as 'flag commands')
-*Test for the following data volumes
-*Future ngVLA : 200+ antennas, 1sec integrations, 8000k chans per SPW, 10min scans, 10 SPWs.
-*Current ALMA/VLA : 50+ antennas, 1sec integrations, 1000k channels per SPW, 10min scans, 10 SPWs.
 
 
 ## Other Ideas (to be incorporated above as needed)
