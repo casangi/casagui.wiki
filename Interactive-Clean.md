@@ -48,9 +48,13 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 * Start InteractiveClean in a local python session and connect to a GUI in a browser. 
 * Run InteractiveClean in a Jupyter notebook. 
 * Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook). 
+* Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc)
+* Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser. 
 
 
 ## Extra Ideas from the CASR. T
 These are currently not planned, but may be considered later. 
 * Automasking controls :  The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
+
+* TO DO : Extract more requests from feedback docs : https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing
