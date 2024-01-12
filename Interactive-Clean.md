@@ -12,7 +12,7 @@ Design/Development docs : https://casagui.readthedocs.io/en/latest/
 
 
 # **Feature Requirements**
-Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
+Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
 
 ## Imaging and Deconvolution
 * Gridding and Imaging options : standard, mosaic, awproject, etc...
@@ -54,10 +54,17 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681).
 * Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc)
 * Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser. 
 
+## Performance
+* Real-time usability is important for image sizes up to ~16k pixels on a side.  
+* Full image cubes may have 1000s of channels, but interactive mask drawing might be restricted to only a subset. So it is important to be able to see a spectral summary to pick useful channel ranges, and navigate quickly to them.
+
+
 
 ## Extra Ideas from the CASR and user-feedback. 
 These requests are currently not included in the product definition, but are listed here for the record. 
-* Automasking controls :  The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
+* Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
+* Automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
+* Mask drawing application : Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
-
-* TO DO : Extract more requests from feedback docs : https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing
+* Mask drawing : Copy/paste from one plane to another (in addition to extend to all channels)
+* Convergence plots (or stats) : Region-based statistics ? Maybe 'within the deconvolution mask' should suffice. 
