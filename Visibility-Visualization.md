@@ -10,8 +10,8 @@ CASA is designing a new visibility visualization application ( to replace the CA
 Functional layers : Front-end GUI and Back-end non-interactive application. 
 
 * Back-end
-** Data I/O : Read visibilities with appropriate HTC infrastructure, using a Python I/O API with parallelization as needed. (e.g. xradio)
-** Data transforms and reductions : Convert the raw visibilities into averaged or other derived quantities to be rendered on a display or saved to disk. API is Python calls with parallelization as needed (e.g. astro-viper + graph-viper)
+**Data I/O : Read visibilities with appropriate HTC infrastructure, using a Python I/O API with parallelization as needed. (e.g. xradio)
+**Data transforms and reductions : Convert the raw visibilities into averaged or other derived quantities to be rendered on a display or saved to disk. API is Python calls with parallelization as needed (e.g. astro-viper + graph-viper)
 * Front end for rendering and interaction
 This package (casagui) implements the front-end GUI, and provides multiple options for how to construct an application where one can view plot results and interact with data selection, plot selection/setup options and flagging options. 
 
