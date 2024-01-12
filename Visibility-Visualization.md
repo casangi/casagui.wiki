@@ -1,6 +1,6 @@
 CASA is designing a new visibility visualization application ( to replace the CASA6 plotms and msview applications ). 
 
-**Milestones**
+** Milestones**
 * 
 * [Initial Prototype](https://github.com/casangi/casagui/milestone/5) : June 2024 : Basic plots with a focus on performance/scaling of the backend data I/O and pre-processing steps. 
 
@@ -9,11 +9,9 @@ CASA is designing a new visibility visualization application ( to replace the CA
 
 Functional layers : Front-end GUI and Back-end non-interactive application. 
 
-* Back-end
-**Data I/O : Read visibilities with appropriate HTC infrastructure, using a Python I/O API with parallelization as needed. (e.g. xradio)
-**Data transforms and reductions : Convert the raw visibilities into averaged or other derived quantities to be rendered on a display or saved to disk. API is Python calls with parallelization as needed (e.g. astro-viper + graph-viper)
-* Front end for rendering and interaction
-This package (casagui) implements the front-end GUI, and provides multiple options for how to construct an application where one can view plot results and interact with data selection, plot selection/setup options and flagging options. 
+* Back-end - Data I/O : Read visibilities with appropriate HTC infrastructure, using a Python I/O API with parallelization as needed. (e.g. xradio)
+* Back-end - Data transforms and reductions : Convert the raw visibilities into averaged or other derived quantities to be rendered on a display or saved to disk. API is Python calls with parallelization as needed (e.g. astro-viper + graph-viper)
+* Front end - This package implements a front-end GUI, for an application where one can view plot results and interact with data selection, plot selection/setup options and flagging options. 
 
 
 # Feature Requirements
