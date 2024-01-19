@@ -1,14 +1,14 @@
 Create a new interactive GUI for image reconstruction, to replace the current CASA6 viewer.
 Design a standalone front-end package that is usable with a backend application that implements the building blocks of image reconstruction, to allow usage with current CASA6, future ngCASA, or any experimental set of methods that can implement the backend (as per the API specified by the front-end). 
 
-#Milestones
+# Milestones
 
-###[Beta 2 Release](https://github.com/casangi/casagui/milestone/4)
+### [Beta 2 Release](https://github.com/casangi/casagui/milestone/4)
 * Jul 2024.
 * Focus on GUI usability, performance tests/optiization, automask+multifield features, remote operation usage mode
 * [ Startup instructions ]
 
-###[Beta 1 Release](https://github.com/casangi/casagui/milestone/1) 
+### [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) 
 * **Jan 2024** 
 * Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
 * Startup Instructions 
