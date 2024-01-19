@@ -1,14 +1,29 @@
 Create a new interactive GUI for image reconstruction, to replace the current CASA6 viewer.
 Design a standalone front-end package that is usable with a backend application that implements the building blocks of image reconstruction, to allow usage with current CASA6, future ngCASA, or any experimental set of methods that can implement the backend (as per the API specified by the front-end). 
 
-**Milestones**
+#Milestones
 
-* [Beta 2 Release](https://github.com/casangi/casagui/milestone/4) : Jul 2024. :  Focus on GUI usability, performance tests/optiization, automask+multifield features, remote operation usage mode
-* [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) : **Jan 2024** :  Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
-* [Alpha Release](https://github.com/casangi/casagui/milestone/3) : March 2023 : Basic iteration control, convergence plots, mask-editing and interactive controls.
-* [First Look Release](https://github.com/casangi/casagui/milestone/2)  : Nov 2022 : Technology prototype
+###[Beta 2 Release](https://github.com/casangi/casagui/milestone/4)
+* Jul 2024.
+* Focus on GUI usability, performance tests/optiization, automask+multifield features, remote operation usage mode
+* [ Startup instructions ]
+
+###[Beta 1 Release](https://github.com/casangi/casagui/milestone/1) 
+* **Jan 2024** 
+* Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
+* Startup Instructions 
+
+### [Alpha Release](https://github.com/casangi/casagui/milestone/3) 
+* March 2023 
+* Basic iteration control, convergence plots, mask-editing and interactive controls.
+
+### [First Look Release](https://github.com/casangi/casagui/milestone/2)
+* Nov 2022
+* Technology prototype using casa6 methods in the backend and bokeh in a browser as a front end. 
+
 
 Design/Development docs : https://casagui.readthedocs.io/en/latest/
+
 
 # **Feature Requirements**
 Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
