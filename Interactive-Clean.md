@@ -83,18 +83,18 @@ Items not yet implemented are indicated with [square brackets].
 Additional feature requests are noted below, along with improvements based on testing feedback. 
 These are currently not included in the product definition or github issues. Then can be added to the product list and/or as github issues after some design analysis and decisions of whether or not they are to be supported. 
 
-* Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
-* Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
-* Mask drawing application : Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
-* Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
-* Convergence plots (or stats) : Region-based statistics ? Maybe 'within the deconvolution mask' should suffice. 
-* Convergence plots : Toggle for linear vs log y-scale. 
-* Feedback to the user upon startup, that the initial major cycle is in progress. 
-* A 'tape-deck' style channel selector is easier to use than (and preferred over) a slider.  Place channel and stokes switching controls close together. 
-* Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
-* Layout scaling options : Set a min width for the display, with scroll bars ?
-* Sort colormap names
-* GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
-* Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. 
-* Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
-* Code : Remove the duplicate _gclean from casagui
+* 1 - Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
+* 2 - Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
+* 3 - Mask drawing application : Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
+* 4 - Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
+* 5 - Convergence plots (or stats) : Region-based statistics ? Maybe 'within the deconvolution mask' should suffice. 
+* 6 - Convergence plots : Toggle for linear vs log y-scale. 
+* 7 - Feedback to the user upon startup, that the initial major cycle is in progress. 
+* 8 - A 'tape-deck' style channel selector is easier to use than (and preferred over) a slider.  Place channel and stokes switching controls close together. 
+* 9 - Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
+* 10 - Layout scaling options : Set a min width for the display, with scroll bars ?
+* 11 - Sort colormap names
+* 12 - GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
+* 13 - Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. 
+* 14 - Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
+* 15 - Code : Remove the duplicate _gclean from casagui
