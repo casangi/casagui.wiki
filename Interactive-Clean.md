@@ -73,7 +73,7 @@ Items not yet implemented are indicated with [square brackets].
 
 
 ## Front-end GUI usability
-* [Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis.   (e.g. keyboard controls to add/subtract mask regions is different-enough from CARTA)]
+* Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis. GUI elements that would benefit from such similarity include colormap and colorscale adjusters, spectrum display, statistics display, pan/zoom, common icons) 
 * [Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/]
 * [Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser.] 
 * [Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse).] 
