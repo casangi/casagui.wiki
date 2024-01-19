@@ -13,24 +13,23 @@ Design/Development docs : https://casagui.readthedocs.io/en/latest/
 # **Feature Requirements**
 Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
 
-Items in italics are not yet implemented. 
+Items not yet implemented are indicated with [square brackets]. 
 
 ## Imaging and Deconvolution
 * Gridding and Imaging options : standard, mosaic, awproject, etc...
 * Deconvolution options :  hogbom, clark, multiscale, mtmfs, asp 
-* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and _Images with outlier fields_. 
+* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and [Images with outlier fields].
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
-* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, nsigma, etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
+* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, [ nsigma ], etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
 * Follow global stopping criteria as implemented by a has_converged() backend-method. 
 
 
 ## Creating masks
 * Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/_image_field_,  extending them across channel/stokes/_image_field_ and the ability to copy and paste masks from one plane to another. 
 * Be able to start from an existing tclean mask on disk (image with ones and zeroes)
-* _Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI._
-* _Ability to record mask edits as part of the history, to allow full reproduceability of an interactive session in a script._
+* [ Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI. ]
 
     
 ## Diagnostic Plots/Stats
@@ -38,29 +37,31 @@ Items in italics are not yet implemented.
 * On the convergence plot, display useful diagnostic information per minorcycle set : cyclethreshold, minor-cycle exit criterion. 
 * Show a spectrum plot at the cursor location. 
 * Show statistics for the currently displayed image plane : rms, peak (within mask), number of pixels in the mask, etc. Mask-based statistics should update when the mask on the current plane is edited. 
-* _Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display._  
-* _Allow navigation across convergence plots and image planes, while the next set of iterations is running._ 
+* [ Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display. ] 
+* [ Allow navigation across convergence plots and image planes, while the next set of iterations is running. ] 
+
 
 ## Return Values
-* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script _(including a record of interactive mask results)_. 
+* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script [(including a record of interactive mask edits)]. 
 * Final return dictionary : A single consolidated return dictionary containing information used to make the combined convergence plots. 
+
 
 ## Usage Modes
 * Start InteractiveClean in a local python session and connect to a GUI in a browser. 
-* _Run InteractiveClean in a Jupyter notebook._ 
-* _Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook)._
-* _A standalone application (electron?)._
+* [Run InteractiveClean in a Jupyter notebook.]
+* [Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook).]
+* [A standalone application (electron?).]
 
 ## Performance
-* _Real-time usability is important for image sizes up to ~16k pixels on a side._  
+* [Test and enable real-time usability is important for image sizes up to ~16k pixels on a side.]  
 * Full image cubes may have 1000s of channels, but interactive mask drawing might be restricted to only a subset. So it is important to be able to see a spectral summary to pick useful channel ranges, and navigate quickly to them.
 
 
 ## Front-end GUI usability
-* _Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis.   (e.g. keyboard controls to add/subtract mask regions is different-enough from CARTA)_
-* _Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/_
-* _Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser._ 
-* _Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse)._ 
+* [Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis.   (e.g. keyboard controls to add/subtract mask regions is different-enough from CARTA)]
+* [Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/]
+* [Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser.] 
+* [Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse).] 
 
 
 ## Extra Ideas from the CASR and user-feedback. 
