@@ -79,7 +79,7 @@ Items not yet implemented are indicated with [square brackets].
 * [Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse).] 
 
 
-## Extra Ideas from the CASR and user-feedback. 
+# Extra Ideas from the CASR and user-feedback. 
 Additional feature requests are noted below, along with improvements based on testing feedback. 
 These are currently not included in the product definition or github issues. Then can be added to the product list and/or as github issues after some design analysis and decisions of whether or not they are to be supported. 
 
