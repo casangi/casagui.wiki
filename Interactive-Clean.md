@@ -13,10 +13,12 @@ Design/Development docs : https://casagui.readthedocs.io/en/latest/
 # **Feature Requirements**
 Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
 
+Items in italics are not yet implemented. 
+
 ## Imaging and Deconvolution
 * Gridding and Imaging options : standard, mosaic, awproject, etc...
 * Deconvolution options :  hogbom, clark, multiscale, mtmfs, asp 
-* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Images with/without outlier fields. 
+* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and _Images with outlier fields_. 
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
@@ -25,10 +27,10 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing
 
 
 ## Creating masks
-* Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/image_field and extending them across channel/stokes/image_field. 
+* Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/_image_field_,  extending them across channel/stokes/_image_field_ and the ability to copy and paste masks from one plane to another. 
 * Be able to start from an existing tclean mask on disk (image with ones and zeroes)
-* Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI. 
-* Ability to record mask edits as part of the history, to allow full reproduceability of an interactive session in a script.
+* _Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI._
+* _Ability to record mask edits as part of the history, to allow full reproduceability of an interactive session in a script._
 
     
 ## Diagnostic Plots/Stats
@@ -36,39 +38,39 @@ Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing
 * On the convergence plot, display useful diagnostic information per minorcycle set : cyclethreshold, minor-cycle exit criterion. 
 * Show a spectrum plot at the cursor location. 
 * Show statistics for the currently displayed image plane : rms, peak (within mask), number of pixels in the mask, etc. Mask-based statistics should update when the mask on the current plane is edited. 
-* Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display.  
-
+* _Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display._  
+* _Allow navigation across convergence plots and image planes, while the next set of iterations is running._ 
 
 ## Return Values
-* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script (including a record of interactive mask results). 
+* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script _(including a record of interactive mask results)_. 
 * Final return dictionary : A single consolidated return dictionary containing information used to make the combined convergence plots. 
-      
+
 ## Usage Modes
 * Start InteractiveClean in a local python session and connect to a GUI in a browser. 
-* Run InteractiveClean in a Jupyter notebook. 
-* Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook).
-* A standalone application (electron?).
+* _Run InteractiveClean in a Jupyter notebook._ 
+* _Start the InteractiveClean backend in a remote process, but connect to it from a local GUI (local browser or notebook)._
+* _A standalone application (electron?)._
 
 ## Performance
-* Real-time usability is important for image sizes up to ~16k pixels on a side.  
+* _Real-time usability is important for image sizes up to ~16k pixels on a side._  
 * Full image cubes may have 1000s of channels, but interactive mask drawing might be restricted to only a subset. So it is important to be able to see a spectral summary to pick useful channel ranges, and navigate quickly to them.
 
 
 ## Front-end GUI usability
-* Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis.   (e.g. keyboard controls to add/subtract mask regions is different-enough from CARTA)
-* Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/
-* Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser. 
-* Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse). 
+* _Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis.   (e.g. keyboard controls to add/subtract mask regions is different-enough from CARTA)_
+* _Meet basic accessibility standards (font size up to 200%, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/_
+* _Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser._ 
+* _Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse)._ 
 
 
 ## Extra Ideas from the CASR and user-feedback. 
-These requests are currently not included in the product definition. Improvements based on testing feedback are also recorded here.
+Additional feature requests are noted below, along with improvements based on testing feedback. 
+These are currently not included in the product definition or github issues. Then can be added to the product list and/or as github issues after some design analysis and decisions of whether or not they are to be supported. 
 
 * Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
-* Automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
+* Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
 * Mask drawing application : Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
-* Mask drawing : Copy/paste from one plane to another (in addition to extend to all channels)
 * Convergence plots (or stats) : Region-based statistics ? Maybe 'within the deconvolution mask' should suffice. 
 * Convergence plots : Toggle for linear vs log y-scale. 
 * Feedback to the user upon startup, that the initial major cycle is in progress. 
@@ -76,3 +78,7 @@ These requests are currently not included in the product definition. Improvement
 * Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
 * Layout scaling options : Set a min width for the display, with scroll bars ?
 * Sort colormap names
+* GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
+* Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. 
+* Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
+* Code : Remove the duplicate _gclean from casagui
