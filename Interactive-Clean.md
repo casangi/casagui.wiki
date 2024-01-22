@@ -52,8 +52,7 @@ Items not yet implemented are indicated with $[{\textsf{\color{red}red text in s
 * On the convergence plot, display useful diagnostic information per minorcycle set : cyclethreshold, minor-cycle exit criterion. 
 * Show a spectrum plot at the cursor location. 
 * Show statistics for the currently displayed image plane : rms, peak (within mask), number of pixels in the mask, etc. Mask-based statistics should update when the mask on the current plane is edited. 
-* [ $\textsf{\color{red} Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display.}$ ] 
-* [ $\textsf{\color{red}Allow navigation across convergence plots and image planes, while the next set of iterations is running.}$ ] 
+* [ $\textsf{\color{red} Display units of quantities listed in the cursor display and convergence plots. Include pixel amplitude and mask value in the cursor display.}$ ]
 
 
 ## Return Values
@@ -98,3 +97,4 @@ These are currently not included in the product definition or github issues. The
 * 13 - Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. 
 * 14 - Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
 * 15 - Code : Remove the duplicate _gclean from casagui
+* 16 - Allow navigation across convergence plots and image planes, while the next set of iterations is running.
