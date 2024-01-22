@@ -44,7 +44,7 @@ Items not yet implemented are indicated with $[{\textsf{\color{red}red text in s
 ## Creating masks
 * Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/_image_field_,  extending them across channel/stokes/_image_field_ and the ability to copy and paste masks from one plane to another. 
 * Be able to start from an existing tclean mask on disk (image with ones and zeroes)
-* [ $\textsf{\color{red}Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI.}$ ]
+* [ $\textsf{\color{red}Include automasking to grow a mask across major cycles, both with parameters used at startup, and\\ by allowing automask-parameter editing via the GUI.}$ ]
 
     
 ## Diagnostic Plots/Stats
