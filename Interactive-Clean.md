@@ -37,14 +37,14 @@ Items not yet implemented are indicated with $[{\textsf{\color{red}red text in s
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
-* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic controls include niter, nmajor, cycleniter, threshold, cyclefactor, [ $\textsf{\color{red}nsigma}$ ], etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
+* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic GUI controls include niter, nmajor, cycleniter, threshold, cyclefactor, [ $\textsf{\color{red}nsigma}$ ], etc).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
 * Follow global stopping criteria as implemented by a has_converged() backend-method. 
 
 
 ## Creating masks
-* Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/_image_field_,  extending them across channel/stokes/_image_field_ and the ability to copy and paste masks from one plane to another. 
+* Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/ [ $\textsf{\color{red} image field}$ ],  extending them across channel/stokes/[ $\textsf{\color{red} image field}$ ] and the ability to copy and paste masks from one plane to another. 
 * Be able to start from an existing tclean mask on disk (image with ones and zeroes)
-* [ $\textsf{\color{red}Include automasking to grow a mask across major cycles, both with parameters used at startup, and\\ by allowing automask-parameter editing via the GUI.}$ ]
+* [ $\textsf{\color{red}Include automasking to grow a mask across major cycles, both with parameters used at startup, and by allowing automask-parameter editing via the GUI.}$ ]
 
     
 ## Diagnostic Plots/Stats
