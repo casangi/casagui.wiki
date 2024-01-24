@@ -18,7 +18,7 @@ Design a standalone front-end package that is usable with a backend application 
 **Startup Instructions** : 
 * Pick a tarball (or wheels) from CAS-14184  ( >= dev14 ) : https://open-bamboo.nrao.edu/browse/CASA-CDBC93-15/artifact
 
-`Pip install casagui ( >= 0.3.34 )`
+`Pip install casagui ( >= 0.3.44 )`
 
 `export BROWSER=/opt/local/bin/firefox`
 
