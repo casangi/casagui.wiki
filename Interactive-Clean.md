@@ -4,14 +4,32 @@ Design a standalone front-end package that is usable with a backend application 
 # Milestones
 
 ### [Beta 2 Release](https://github.com/casangi/casagui/milestone/4)
-* Jul 2024.
-* Focus on GUI usability, performance tests/optiization, automask+multifield features, remote operation usage mode
-* [Startup instructions]
+**Date** : Jul 2024.
+
+**Features** : Focus on GUI usability, performance tests/optimization, automask+multifield features, remote operation usage mode
+
+[Startup instructions]
 
 ### [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) 
-* **Jan 2024** 
-* Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
-* Startup Instructions 
+**Date :**  **Jan 2024** 
+
+**Features**:  Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
+
+**Startup Instructions** : 
+* Pick a tarball (or wheels) from CAS-14184  ( >= dev14 ) : https://open-bamboo.nrao.edu/browse/CASA-CDBC93-15/artifact
+
+`Pip install casagui ( >= 0.3.34 )`
+
+`export BROWSER=/opt/local/bin/firefox`
+
+`$BROWSER > /dev/null 2>&1 &`
+
+* Example : 
+
+`from casagui.apps import run_iclean`
+
+`run_iclean( vis=ms_path, imagename=img,imsize=512, cell='12.0arcsec',specmode='cube', interpolation='nearest',nchan=5, start='1.0GHz',width='0.2GHz', pblimit=-1e-05,deconvolver='hogbom', threshold='0.001Jy',niter=50, cycleniter=10, cyclefactor=3, scales=[0,3,10] )`
+
 
 ### [Alpha Release](https://github.com/casangi/casagui/milestone/3) 
 * March 2023 
