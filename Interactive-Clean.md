@@ -53,7 +53,7 @@ The required feature list is derived/updated from [CASR-681](https://open-jira.n
 ## Imaging and Deconvolution
 * Gridding and Imaging options (those available with task_tclean) : gridders = standard, mosaic, wproject, awproject, ${\textsf{\color{red}awp2,awphpg}}$.
 * Deconvolution options (those available with task_deconvolve) :  deconvolvers = hogbom, clark, multiscale, mtmfs, ${\textsf{\color{red}asp}}$
-* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and [ $\textsf{\color{red}Images with outlier fields}$ ]. specmodes = cube, mfs, cubesource, cubedata, ${\textsf{\color{red}mtmfsviacube}}$.
+* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and $\textsf{\color{red}Images with outlier fields}$. specmodes = cube, mfs, cubesource, cubedata, ${\textsf{\color{red}mtmfsviacube}}$.
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
@@ -95,7 +95,7 @@ The required feature list is derived/updated from [CASR-681](https://open-jira.n
 
 ## Front-end GUI usability
 * Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis. GUI elements that would benefit from such similarity include colormap and colorscale adjusters, spectrum display, statistics display, pan/zoom, common icons) 
-* $\textsf{\color{red}Meet basic accessibility standards (font size up to 2x, keyboard navigation, compatibility with color controls, etc). Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast/}$
+* $\textsf{\color{red}Meet basic accessibility standards (font size up to 2x, keyboard navigation, compatibility with color controls, etc)}$. Possible Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast
 
 
 # Extra Ideas from the CASR and user-feedback. 
