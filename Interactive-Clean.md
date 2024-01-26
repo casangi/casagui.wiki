@@ -8,14 +8,22 @@ Design a standalone front-end package that is usable with a backend application 
 
 **Features** : Focus on GUI usability, performance tests/optimization, automask+multifield features, remote operation usage mode
 
-[Startup instructions]
-
 ### [Beta 1 Release](https://github.com/casangi/casagui/milestone/1) 
 **Date :**  **Jan 2024** 
 
 **Features**:  Iteration control and feedback, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.
 
-**Startup Instructions** : 
+### [Alpha Release](https://github.com/casangi/casagui/milestone/3) 
+* March 2023 
+* Basic iteration control, convergence plots, mask-editing and interactive controls.
+
+### [First Look Release](https://github.com/casangi/casagui/milestone/2)
+* Nov 2022
+* Technology prototype using casa6 methods in the backend and bokeh in a browser as a front end. 
+
+# Instructions for Users/Testers
+
+## **Startup**
 * Pick a tarball (or wheels) from CAS-14184  ( >= dev14 ) : https://open-bamboo.nrao.edu/browse/CASA-CDBC93-15/artifact
 
 `Pip install casagui ( >= 0.3.44 )`
@@ -30,28 +38,24 @@ Design a standalone front-end package that is usable with a backend application 
 
 `run_iclean( vis=ms_path, imagename=img,imsize=512, cell='12.0arcsec',specmode='cube', interpolation='nearest',nchan=5, start='1.0GHz',width='0.2GHz', pblimit=-1e-05,deconvolver='hogbom', threshold='0.001Jy',niter=50, cycleniter=10, cyclefactor=3, scales=[0,3,10] )`
 
+## Feedback Requested
+* Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
+* Are status and error messages easy to interpret ? 
+* How well do the convergence plots replace information from the logs ? 
 
-### [Alpha Release](https://github.com/casangi/casagui/milestone/3) 
-* March 2023 
-* Basic iteration control, convergence plots, mask-editing and interactive controls.
-
-### [First Look Release](https://github.com/casangi/casagui/milestone/2)
-* Nov 2022
-* Technology prototype using casa6 methods in the backend and bokeh in a browser as a front end. 
+Please add your feedback to [this document](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). Feedback includes bug reports, areas that are not easy to interpret, feature requests, and suggestions for the GUI (and its usability) that are not already listed below.
 
 
-Design/Development docs : https://casagui.readthedocs.io/en/latest/
+# **Feature List**
+The following are features intended to be supported by the new Interactive Clean GUI. Items not yet implemented are indicated with ${\textsf{\color{red}red text}}$. The Milestones above indicate focus areas for each release. 
 
+The required feature list is derived/updated from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and periodically updated based on  [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing).  [Casagui docs](https://casagui.readthedocs.io/en/latest/) contain information about the design of the front-end and back-end applications. 
 
-# **Feature Requirements**
-Derived from [CASR-681](https://open-jira.nrao.edu/browse/CASR-681) and [testing feedback](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). 
-
-Items not yet implemented are indicated with $[{\textsf{\color{red}red text in square brackets}}]$. 
 
 ## Imaging and Deconvolution
-* Gridding and Imaging options : standard, mosaic, awproject, etc...
-* Deconvolution options :  hogbom, clark, multiscale, mtmfs, asp 
-* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and [ $\textsf{\color{red}Images with outlier fields}$ ].
+* Gridding and Imaging options (those available with task_tclean) : gridders = standard, mosaic, wproject, awproject, ${\textsf{\color{red}awp2,awphpg}}$.
+* Deconvolution options (those available with task_deconvolve) :  deconvolvers = hogbom, clark, multiscale, mtmfs, ${\textsf{\color{red}awp2,awphpg}}$
+* Imaging modes : Spectral Cubes, Multiple Stokes Planes, Single Images and [ $\textsf{\color{red}Images with outlier fields}$ ]. specmodes = cube, mfs, cubesource, cubedata, ${\textsf{\color{red}mtmfsviacube}}$.
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
