@@ -57,12 +57,36 @@ The required feature list is derived/updated from [CASR-681](https://open-jira.n
 
 ## Iteration Control  
 * Synchronous interaction options made available in-between major and minor cycle boundaries. At the end of each major cycle, pause and display the .residual image with a contour/shade overlay of the current .mask - image. This would allow a user to interactively draw/edit a mask and edit iteration control parameters before continuing. Offer controls for proceeding for one set of minor/major cycle, continue until the end, or stop/restore/exit. If 'continue until convergence', allow a 'stop' option to pause at the next major-minor cycle boundary. This would allow a user to watch the convergence profile evolve for a few major cycles, but choose to intervene after some time.
-* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic GUI controls include niter, nmajor, cycleniter, threshold, cyclefactor, $\textsf{\color{red}nsigma}$).  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
+* Display current values of iteration control parameters, allow the user to edit them, and send the edited values to the backend when the user presses one of the “controls” options above. Basic GUI controls include niter, nmajor, cycleniter, threshold, cyclefactor, $\textsf{\color{red}nsigma (for automasking)}$.  Some parameters are auto-updated at the end of each set of minor cycle iterations, and this is to be updated on the GUI as well. 
 
 **Iteration control rules** 
-* Global stopping criteria include...
-* Controls supplied to the minor cycle are cycleniter and cyclethreshold, calculated as...
+* Global stopping criteria include the following subset of tclean stopping criteria (listed in order of precedence)
 
+
+| stopcode | stop description                                |
+| -------- | ----------------------------------------------- |
+| 7        | Zero mask                                       |
+| 1        | Reached the iteration limit                     |
+| 2        | Reached global stopping threshold (within mask) |
+| 9        | Reached the major cycle limit                   |
+
+The remaining tclean stopcodes (e.g., stopcode 4, no change in peak residual across consecutive major cycles) are not implemented as they can cause unexpected hard stops to the interactive clean use-cases. 
+
+* Controls supplied to the minor cycle are `cycleniter` and `cyclethreshold`. `cyclethreshold` is calculated as follows : 
+
+```
+image_threshold = psf_fraction * peak_residual
+cyclethreshold = max(image_threshold, user_threshold)
+```
+
+where `user_threshold` is the user input threshold, and `image_threshold` is internally calculated based on the PSF sidelobe level and the peak residual. `psf_fraction` in the above equation is calculated as : 
+
+```
+psf_fraction = max_psf_sidelobe * cyclefactor
+psf_fraction = max(psf_fraction, min_psf_fraction)
+psf_fraction = min(psf_fraction, max_psf_fraction)
+```
+where `cyclefactor` is input by the user, `max_psf_sidelobe`, `max_psf_fraction`, and `min_psf_fraction` are the peak value of the PSF sidelobe, and the maximum and minimum fraction of the PSF peak that can be reliably used during minor cycles.
 
 ## Creating masks
 * Drawing masks by hand (shapes, lasso, etc) separately per channel/stokes/$\textsf{\color{red} image field}$,  extending them across channel/stokes/$\textsf{\color{red} image field}$ and the ability to copy and paste masks from one plane to another. 
