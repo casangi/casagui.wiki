@@ -35,13 +35,11 @@ Import the run_iclean function:
 
 * `from casagui.apps import run_iclean`
 
-Call the run_iclean function, providing your desired imaging and deconvolution parameters. See help(run_iclean) for more details. 
-
-Monitor the console and CASA log for progress. The GUI will open as a new tab in your default web browser after running one execution of the tclean and deconvolve tasks. 
+Call the run_iclean function, providing your desired imaging and deconvolution parameters. See help(run_iclean) for more details. Monitor the console and CASA log for progress. The GUI should open as a new tab in your default web browser after running one execution of the tclean and deconvolve tasks. 
 
 Example : 
 
-`run_iclean( vis=ms_path, imagename=img,imsize=512, cell='12.0arcsec',specmode='cube', interpolation='nearest',nchan=5, start='1.0GHz',width='0.2GHz', pblimit=-1e-05, deconvolver='hogbom', threshold='0.001Jy',niter=50, cycleniter=10, cyclefactor=3, scales=[0,3,10] )`
+`run_iclean( vis='test.ms', imagename='try1', imsize=512, cell='12.0arcsec', specmode='cube', interpolation='nearest', nchan=5, start='1.0GHz', width='0.2GHz', pblimit=-1e-05, deconvolver='hogbom', threshold='0.001Jy', niter=50, cycleniter=10, cyclefactor=3 )`
  
 
 ## Troubleshooting
