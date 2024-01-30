@@ -22,19 +22,33 @@ Design a standalone front-end package that is usable with a backend application 
 # Instructions for Users/Testers
 
 ## **Startup**
-* Pick a tarball (or wheels) from CAS-14184  ( >= dev14 ) : https://open-bamboo.nrao.edu/browse/CASA-CDBC93-15/artifact
 
-`Pip install casagui ( >= 0.3.44 )`
+Download the 6.6.4[insert specific version here] monolithic CASA pre-release appropriate for your OS (RH7, RH8 or Mac) from:
+* https://casa.nrao.edu/download/distro/casa/releaseprep/
 
-`export BROWSER=/opt/local/bin/firefox`
+Launch the pre-release version of CASA that you downloaded (on Mac, install first then launch)
 
-`$BROWSER > /dev/null 2>&1 &`
+In CASA, run the following to add the test version of the casagui package and its dependencies:
+* `!pip3 install casagui=[insert specific version here]`
 
-* Example : 
-
+Import the run_iclean function:
 `from casagui.apps import run_iclean`
 
-`run_iclean( vis=ms_path, imagename=img,imsize=512, cell='12.0arcsec',specmode='cube', interpolation='nearest',nchan=5, start='1.0GHz',width='0.2GHz', pblimit=-1e-05,deconvolver='hogbom', threshold='0.001Jy',niter=50, cycleniter=10, cyclefactor=3, scales=[0,3,10] )`
+Call the run_iclean function, providing your desired imaging and deconvolution parameters. See help(run_iclean) for more details. 
+
+Monitor the console and CASA log for progress. The GUI will open as a new tab in your default web browser after running one execution of the tclean and deconvolve tasks. 
+
+Example : 
+
+`run_iclean( vis=ms_path, imagename=img,imsize=512, cell='12.0arcsec',specmode='cube', interpolation='nearest',nchan=5, start='1.0GHz',width='0.2GHz', pblimit=-1e-05, deconvolver='hogbom', threshold='0.001Jy',niter=50, cycleniter=10, cyclefactor=3, scales=[0,3,10] )`
+ 
+
+## Troubleshooting
+* On OSX, if you have installed the CASA pre-release to /Applications and are getting an error from pip, ensure your terminal application has 'Full Disk Access' enabled under System Settings → Privacy & Security
+* On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually start your browser application before calling the run_iclean function.  For example at NRAO, run:
+`export BROWSER=/opt/local/bin/firefox`
+`$BROWSER > /dev/null 2>&1 &`
+
 
 ## Feedback Requested
 * Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
