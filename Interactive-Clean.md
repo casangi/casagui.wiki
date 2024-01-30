@@ -32,7 +32,8 @@ In CASA, run the following to add the test version of the casagui package and it
 * `!pip3 install casagui=[insert specific version here]`
 
 Import the run_iclean function:
-`from casagui.apps import run_iclean`
+
+* `from casagui.apps import run_iclean`
 
 Call the run_iclean function, providing your desired imaging and deconvolution parameters. See help(run_iclean) for more details. 
 
@@ -45,9 +46,7 @@ Example :
 
 ## Troubleshooting
 * On OSX, if you have installed the CASA pre-release to /Applications and are getting an error from pip, ensure your terminal application has 'Full Disk Access' enabled under System Settings → Privacy & Security
-* On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually start your browser application before calling the run_iclean function.  For example at NRAO, run:
-`export BROWSER=/opt/local/bin/firefox`
-`$BROWSER > /dev/null 2>&1 &`
+* On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually launch your browser application prior to calling the run_iclean function. 
 
 
 ## Feedback Requested
