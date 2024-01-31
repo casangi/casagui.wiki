@@ -46,6 +46,7 @@ Example :
 * On OSX, if you have installed the CASA pre-release to /Applications and are getting an error from pip, ensure your terminal application has 'Full Disk Access' enabled under System Settings → Privacy & Security
 * On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually launch your browser application prior to calling the run_iclean function. 
 
+* Known issue 1 : Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session. Please watch out for this for now. 
 
 ## Feedback Requested
 * Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
