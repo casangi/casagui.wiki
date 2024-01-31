@@ -126,7 +126,7 @@ For each set of iterations :
   -- tclean(niter=0) to update the .residual in a major cycle
   -- (if not converged) deconvolve(niter=0,usemask=<inputs>,mask=<inputs>) to update the automask
 At the end
-  -- tclean(niter=0,calcres=False,calspsf=False,restoration=True,savemodel=<inputs>) for restoration and optional savemodel
+  -- deconvolve(niter=0,restoration=True) for restoration.
 ```
 The user is allowed to edit the mask before each set of iterations. 
 
