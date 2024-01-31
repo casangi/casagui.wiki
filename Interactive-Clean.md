@@ -113,7 +113,7 @@ where `cyclefactor` is input by the user, `max_psf_sidelobe`, `max_psf_fraction`
 
 
 ## Return Values
-* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script $\textsf{\color{red}(including a record of interactive mask edits)}$. 
+* Saving & playback : A way to record/save the iteration control history of the interactive run. A way to recreate an interactive run, in a script $\textsf{\color{red}, including a record of interactive mask edits, and the final restore step}$. 
 * $\textsf{\color{red}Final return dictionary : A single consolidated return dictionary containing information used to make the combined convergence plots}$. 
 
 **Expected call sequence of tclean/deconvolve in the log**
@@ -125,8 +125,10 @@ For each set of iterations :
   -- deconvolve(niter>0,usemask='user',mask='') for minor cycle iterations that use the existing imagename.mask
   -- tclean(niter=0) to update the .residual in a major cycle
   -- (if not converged) deconvolve(niter=0,usemask=<inputs>,mask=<inputs>) to update the automask
-The user is allowed to edit the mask before each set of iterations. 
+At the end
+  -- tclean(niter=0,calcres=False,calspsf=False,restoration=True,savemodel=<inputs>) for restoration and optional savemodel
 ```
+The user is allowed to edit the mask before each set of iterations. 
 
 ## Usage Modes
 * Start InteractiveClean in a local python session and connect to a GUI in a browser. 
