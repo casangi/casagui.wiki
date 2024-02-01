@@ -155,7 +155,6 @@ These are currently not included in the product definition or github issues. The
 * A 'tape-deck' style channel selector is easier to use than (and preferred over) a slider.  Place channel and stokes switching controls close together. 
 * Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
 * Layout scaling options : Set a min width for the display, with scroll bars ?
-* Sort colormap names
 * GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
 * Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. Maybe display both, or allow a user to configure what they want to display ? 
 * Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
