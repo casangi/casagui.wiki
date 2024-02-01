@@ -15,7 +15,7 @@ Design a standalone front-end package that is usable with a backend application 
 
 ## **Startup**
 
-Download the 6.6.4[insert specific version here] monolithic CASA pre-release appropriate for your OS (RH7, RH8 or Mac) from:
+Download the 6.6.4[**insert specific version here when ready**] monolithic CASA pre-release appropriate for your OS (RH7, RH8 or Mac) from:
 * https://casa.nrao.edu/download/distro/casa/releaseprep/
 
 Launch the pre-release version of CASA that you downloaded (on Mac, install first then launch)
