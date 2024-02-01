@@ -40,7 +40,7 @@ Example :
 
 ## Known Issues:
 * Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session. Please watch out for this for now. 
-
+* List of MS inputs are not yet supported via run_iclean. Please test with only a single MS. 
 
 ## Feedback Requested
 * Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
