@@ -40,7 +40,7 @@ Example :
 
 ## Known Issues:
 * Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session. Please watch out for this for now. 
-* Image names with periods are not supported - e.g., names such as `my.image.name` are currently not supported, and will cause interactive clean to crash. 
+
 
 ## Feedback Requested
 * Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
