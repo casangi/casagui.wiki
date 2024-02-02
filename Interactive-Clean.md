@@ -162,6 +162,8 @@ These are currently not included in the product definition or github issues. The
 * Allow additional parameters to be changed between major and minor cycles (e.g. deconvolver, some deconvolver parameters, loopgain, etc).
 * Improve intuitiveness of controls (e.g. keyboard shortcuts)
 * Allow users to customize the application, and save preferences. Set a default. 
+* A way to restore the full convergence history from the previous session if cleaning is resumed.
+* Verbose logging of some gclean internal calculations, e.g. the deconvolve threshold.
 
 **Fixes**
 * Allow calcres/calcpsf=False to skip the initial major cycle when asked for in the run_iclean input.
@@ -172,3 +174,4 @@ These are currently not included in the product definition or github issues. The
 * Add indication (print to terminal) that the first major cycle is being run, before the GUI starts up. 
 * Recheck which parameters from tclean should or should not be made available through run_iclean. 
 * Modify default region drawing tools. 
+* Improve behavior when pressing CTRL-C, or when closing the browser tab.
