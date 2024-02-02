@@ -151,7 +151,7 @@ These are currently not included in the product definition or github issues. The
 * Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
 * Convergence plots and statistics : Be responsive to hand-drawn region-based statistics to aid in mask drawing ? Stats 'within the deconvolution mask' ? This topic needs more definition.
-* Convergence plots : Toggle for linear vs log y-scale. 
+* Convergence plots : Toggle for linear vs log y-scale.  Allow different y-scales for peak residual and model flux (L and R vertical axes?)
 * A 'tape-deck' style channel selector is easier to use than (and preferred over) a slider.  Place channel and stokes switching controls close together. 
 * Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
 * Layout scaling options : Set a min width for the display, with scroll bars ?
@@ -166,6 +166,7 @@ These are currently not included in the product definition or github issues. The
 * Verbose logging of some gclean internal calculations, e.g. the deconvolve threshold.
 
 **Fixes**
+These items need to be converted to github issues or CAS tickets, and removed from here. 
 * Allow calcres/calcpsf=False to skip the initial major cycle when asked for in the run_iclean input.
 * Add 'savemodel' option at the end as part of the last "restore" step ? 
 * Display units of quantities listed in the cursor display and convergence plots. 
@@ -175,3 +176,7 @@ These are currently not included in the product definition or github issues. The
 * Recheck which parameters from tclean should or should not be made available through run_iclean. 
 * Modify default region drawing tools. 
 * Improve behavior when pressing CTRL-C, or when closing the browser tab.
+* Add list-of-MS support.
+* Enable mask=<CRTF string> option at run_iclean startup
+* ? Add the restore step to the interactive clean log ? 
+* Fix a one pixel offset in the drawn mask vs saved mask ?
