@@ -41,6 +41,7 @@ Example :
 ## Known Issues:
 * Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session. Please watch out for this for now. 
 * List of MS inputs are not yet supported via run_iclean. Please test with only a single MS. 
+* calcres/calcres=False mode is not yet supported.
 
 ## Feedback Requested
 * Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
@@ -137,27 +138,37 @@ The user is allowed to edit the mask before each set of iterations.
 
 
 ## Front-end GUI usability
-* Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis. GUI elements that would benefit from such similarity include colormap and colorscale adjusters, spectrum display, statistics display, pan/zoom, common icons) 
+* Where possible, preserve similarity with CARTA look-and-feel, as users will interact with both GUIs interchangeably during data analysis. GUI elements that would benefit from such similarity include colormap and colorscale adjusters, spectrum display, statistics display, pan/zoom, common icons). 
 * $\textsf{\color{red}Meet basic accessibility standards (font size up to 2x, keyboard navigation, compatibility with color controls, etc)}$. Possible Reference : https://aally.app/en/blog/test-the-accessibility-of-your-website-color-and-contrast
-
 
 # Extra Ideas from the CASR and user-feedback. 
 Additional feature requests are noted below, along with improvements based on testing feedback. 
 These are currently not included in the product definition or github issues. Then can be added to the product list and/or as github issues after some design analysis and decisions of whether or not they are to be supported. 
 
-* Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
-* Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel inyensity at the location of the mouse.  
+**Features**
 * Mask drawing application : Automasking or interactive/comparative mask drawing should also be usable as part of a separate “makemask” application that is not tied to interactive clean.
+* Guide for mask drawing : The ability to load a comparison image in world coordinates, as a guide for drawing a mask.  
+* Another automask algorithm : A level-based mask drawing where a mouse-move event is linked with a contour drawn at the level of the pixel intensity at the location of the mouse.  
 * Calculate moment maps for cube (useful to compress a lot of scientifically relevant information in a cube).
-* Convergence plots (or stats) : Region-based statistics ? Maybe 'within the deconvolution mask' should suffice. 
+* Convergence plots and statistics : Be responsive to hand-drawn region-based statistics to aid in mask drawing ? Stats 'within the deconvolution mask' ? This topic needs more definition.
 * Convergence plots : Toggle for linear vs log y-scale. 
-* Feedback to the user upon startup, that the initial major cycle is in progress. 
 * A 'tape-deck' style channel selector is easier to use than (and preferred over) a slider.  Place channel and stokes switching controls close together. 
 * Mask drawing for some basic shapes - circle or freehand, in addition to the lasso.
 * Layout scaling options : Set a min width for the display, with scroll bars ?
-* GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
 * Convention choice for ‘peak res within or outside mask’ needs to be clarified/cleaned-up. Maybe display both, or allow a user to configure what they want to display ? 
 * Ability to navigate and explore images while __next__ is running : Ask if this is a significant usage mode.  
-* Display units of quantities listed in the cursor display and convergence plots
 * Consider usability without a keyboard (e.g. from a touchscreen only) especially for remote use via a browser.
 * Consider ease of use of keyboard+mouse controls (e.g. all keyboard controls to be on the left (or right) side of the keyboard, so that the other hand can only operate the mouse).
+* Allow additional parameters to be changed between major and minor cycles (e.g. deconvolver, some deconvolver parameters, loopgain, etc).
+* Improve intuitiveness of controls (e.g. keyboard shortcuts)
+* Allow users to customize the application, and save preferences. Set a default. 
+
+**Fixes**
+* Allow calcres/calcpsf=False to skip the initial major cycle when asked for in the run_iclean input.
+* Add 'savemodel' option at the end as part of the last "restore" step ? 
+* Display units of quantities listed in the cursor display and convergence plots. 
+* GUI colormap : minmax autoscaling vs global user-set values.  Proposal is to match CARTA convention. 
+* A few more parameters need to flow through (cutthreshold, smoothfactor, pbmask).
+* Add indication (print to terminal) that the first major cycle is being run, before the GUI starts up. 
+* Recheck which parameters from tclean should or should not be made available through run_iclean. 
+* Modify default region drawing tools. 
