@@ -50,6 +50,9 @@ Example :
 
 Please add your feedback to [this document](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). Feedback includes bug reports, areas that are not easy to interpret, feature requests, and suggestions for the GUI (and its usability) that are not already listed below.
 
+## Example of the GUI
+<img width="900" alt="Screenshot 2024-02-02 at 3 19 54 PM" src="https://github.com/casangi/casagui/assets/50250584/0a985126-7973-4c57-8379-ff0ad65eb493">
+
 
 # **Feature List**
 The following are features intended to be supported by the new Interactive Clean GUI. Items not yet implemented are indicated with ${\textsf{\color{red}red text}}$. The Milestones above indicate focus areas for each release. 
