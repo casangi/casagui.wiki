@@ -39,7 +39,7 @@ Example :
 * On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually launch your browser application prior to calling the run_iclean function. 
 
 ## Known Issues:
-* Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session. Please watch out for this for now. 
+* Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session (CAS-14100). Please watch out for this for now.
 * List of MS inputs are not yet supported via run_iclean. Please test with only a single MS. 
 * calcres/calcres=False mode is not yet supported.
 
