@@ -15,13 +15,15 @@ Design a standalone front-end package that is usable with a backend application 
 
 ## **Startup**
 
-Download the 6.6.4[**insert specific version here when ready**] monolithic CASA pre-release appropriate for your OS (RH7, RH8 or Mac) from:
-* https://casa.nrao.edu/download/distro/casa/releaseprep/
+Download the 6.6.4-3 monolithic CASA pre-release appropriate for your OS:
+* RH7: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4-3-py3.8.el7.tar.xz
+* RH8: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4-3-py3.8.el8.tar.xz
+* Mac: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4.3-12.0-py38.dmg
 
 Launch the pre-release version of CASA that you downloaded (on Mac, install first then launch)
 
 In CASA, run the following to add the test version of the casagui package and its dependencies:
-* `!pip3 install casagui=[insert specific version here]`
+* `!pip3 install casagui==0.3.70`
 
 Import the run_iclean function:
 
