@@ -45,6 +45,8 @@ Example :
 
 
 ## Example of the GUI
+The GUI is designed to be largely self-documenting through the built-in help button (?) and mouse-over tooltips. 
+
 <img width="900" alt="Screenshot 2024-02-02 at 3 19 54 PM" src="https://github.com/casangi/casagui/assets/50250584/0a985126-7973-4c57-8379-ff0ad65eb493">
 
 
