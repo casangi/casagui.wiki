@@ -5,7 +5,7 @@ Design a standalone front-end package that is usable with a backend application 
 
 | Release    | Date          | Focus Features                 |
 | --------------   | --------------|------------------ |
-| [Beta 2](https://github.com/casangi/casagui/milestone/4)     | Summer 2024   | GUI usability,performance tests/optimization, automask+multifield features, remote operation usage mode     |
+| [Beta 2](https://github.com/casangi/casagui/milestone/4)     | Fall 2024   | GUI usability,performance tests/optimization, automask+multifield features, remote operation usage mode     |
 | [Beta 1](https://github.com/casangi/casagui/milestone/1)     | **Feb 2024**  | Iteration control and feedback about covergence, mask edits, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.   |           |
 | [Alpha](https://github.com/casangi/casagui/milestone/3)      | Mar 2023      | Basic iteration control, convergence plots, mask-editing and interactive controls. |
 | [First-Look](https://github.com/casangi/casagui/milestone/2) | Nov 2022      | Technology prototype using casa6 methods in the backend and bokeh in a browser as a front end.   |
@@ -15,14 +15,12 @@ Design a standalone front-end package that is usable with a backend application 
 
 ## **Startup**
 
-Download the 6.6.4-3 monolithic CASA pre-release appropriate for your OS:
-* RH7: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4-3-py3.8.el7.tar.xz
-* RH8: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4-3-py3.8.el8.tar.xz
-* Mac: https://casa.nrao.edu/download/distro/casa/releaseprep/casa-6.6.4.3-12.0-py38.dmg
+Download the 6.6.4 or 6.6.5 monolithic CASA release appropriate for your OS:
+* https://casa.nrao.edu/casa_obtaining.shtml
 
-Launch the pre-release version of CASA that you downloaded (on Mac, install first then launch)
+Launch the release version of CASA that you downloaded (on Mac, install first then launch)
 
-In CASA, run the following to add the test version of the casagui package and its dependencies:
+In CASA, run the following to add the Beta 1 casagui package and its dependencies:
 * `!pip3 install casagui==0.3.70`
 
 Import the run_iclean function:
@@ -33,24 +31,18 @@ Call the run_iclean function, providing your desired imaging and deconvolution p
 
 Example : 
 
-`run_iclean( vis='test.ms', imagename='try1', imsize=512, cell='12.0arcsec', specmode='cube', interpolation='nearest', nchan=5, start='1.0GHz', width='0.2GHz', pblimit=-1e-05, deconvolver='hogbom', threshold='0.001Jy', niter=50, cycleniter=10, cyclefactor=3 )`
+`run_iclean( vis='test.ms', imagename='try1', imsize=512, cell='12.0arcsec', specmode='cube', interpolation='nearest', nchan=5, start='1.0GHz', width='0.2GHz', pblimit=-1e-05, deconvolver='hogbom', threshold='0.001Jy', niter=50, cycleniter=10, cyclefactor=3 );`
  
 
 ## Troubleshooting
-* On OSX, if you have installed the CASA pre-release to /Applications and are getting an error from pip, ensure your terminal application has 'Full Disk Access' enabled under System Settings → Privacy & Security
+* On OSX, if you have installed the CASA release to /Applications and are getting an error from pip, ensure your terminal application has 'Full Disk Access' enabled under System Settings → Privacy & Security
 * On some systems, the GUI will be unable to open a new browser tab if no instances of the browser are already running. If you encounter this, manually launch your browser application prior to calling the run_iclean function. 
 
 ## Known Issues:
 * Errors about <imagename>.residual/mask0 occasionally appear on the terminal (and in the status message) and sometimes require a restart of your python session (CAS-14100). Please watch out for this for now.
 * List of MS inputs are not yet supported via run_iclean. Please test with only a single MS. 
-* calcres/calcres=False mode is not yet supported.
+* calcres/calcpsf=False mode is not yet supported.
 
-## Feedback Requested
-* Are you able to control deconvolution iterations predictably (with masks), for all the supported imaging modes ? 
-* Are status and error messages easy to interpret ? 
-* How well do the convergence plots replace information from the logs ? 
-
-Please add your feedback to [this document](https://docs.google.com/document/d/1VSUyKl5BlbcBV3uIYdE4xY72ochfPFXPc978GtMSBNw/edit?usp=sharing). Feedback includes bug reports, areas that are not easy to interpret, feature requests, and suggestions for the GUI (and its usability) that are not already listed below.
 
 ## Example of the GUI
 <img width="900" alt="Screenshot 2024-02-02 at 3 19 54 PM" src="https://github.com/casangi/casagui/assets/50250584/0a985126-7973-4c57-8379-ff0ad65eb493">
