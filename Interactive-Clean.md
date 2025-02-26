@@ -5,7 +5,7 @@ Design a standalone front-end package that is usable with a backend application 
 
 | Release    | Date          | Focus Features                 |
 | --------------   | --------------|------------------ |
-| [Beta 2](https://github.com/casangi/casagui/milestone/4)     | Fall 2024   | GUI usability,performance tests/optimization, automask+multifield features, remote operation usage mode     |
+| [Beta 2](https://github.com/casangi/casagui/milestone/4)     | June 2025   | GUI usability,performance tests/optimization, automask+multifield features, remote operation usage mode     |
 | [Beta 1](https://github.com/casangi/casagui/milestone/1)     | **Feb 2024**  | Iteration control and feedback about covergence, mask edits, imaging and deconvolution options, interpretability of convergence health, improved GUI layout and usability.   |           |
 | [Alpha](https://github.com/casangi/casagui/milestone/3)      | Mar 2023      | Basic iteration control, convergence plots, mask-editing and interactive controls. |
 | [First-Look](https://github.com/casangi/casagui/milestone/2) | Nov 2022      | Technology prototype using casa6 methods in the backend and bokeh in a browser as a front end.   |
